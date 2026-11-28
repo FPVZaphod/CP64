@@ -1,0 +1,46 @@
+{
+  "app_name": "CP64",
+  "package_name": "cp64",
+  "version": "1.0.0",
+  "bin_name": "cp64",
+  "description": "C64 emulator for the CardputerZero",
+  "store": {
+    "summary": "C64 emulator made for the small screen: game menu, disk swap, USB joystick",
+    "description": "CP64 is a C64 emulator built for the CardputerZero, with a small frontend of its own around the VICE core. Copy your .d64, .prg, .crt or .tap files to ~/cp64/games and pick one from the menu, or name one autostart.d64 to start it right away. Disks can be changed while a game runs (Alt+D). The built-in keys work as joystick and keyboard; a USB joystick or gamepad is recognised when plugged in and then the keyboard types normally. The joystick port is remembered per game. Sound over the built-in speaker, picture straight to the 320x170 display at full emulation speed (PAL). No games are included. The package contains the VICE core with its built-in system ROMs, which belong to their respective owners.",
+    "locales": {
+      "ja": {
+        "summary": "小さな画面向けの C64 エミュレーター:ゲームメニュー、ディスク交換、USB ジョイスティック"
+      },
+      "zh-CN": {
+        "summary": "为小屏幕打造的 C64 模拟器:游戏菜单、换盘、USB 摇杆"
+      }
+    },
+    "icon": "assets/store-icon.png",
+    "screenshots": [
+      "screenshot/01-help.png",
+      "screenshot/02-menu.png",
+      "screenshot/03-change-disk.png",
+      "screenshot/04-basic.png"
+    ],
+    "categories": [
+      "Emulators",
+      "Games"
+    ],
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": false,
+      "additional_hardware": false,
+      "background_service": false,
+      "external_display": false
+    },
+    "author": {
+      "display_name": "FPVZaphod",
+      "github": "FPVZaphod"
+    },
+    "source_repo": "https://github.com/FPVZaphod/CP64",
+    "license": "GPL-2.0-or-later (emulator); bundled C64 system ROMs belong to their owners",
+    "share_code": "CP64"
+  }
+}

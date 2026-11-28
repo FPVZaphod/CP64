@@ -1,0 +1,17 @@
+#!/bin/sh
+# postrm: refresh the launcher list. Games and settings in the user's home stay.
+set -e
+
+case "$1" in
+remove|purge)
+    if [ -d /run/systemd/system ]; then
+        u="$(getent passwd 1000 | cut -d: -f1)"
+        if [ -n "$u" ] && [ -d "/run/user/$(id -u "$u")" ]; then
+            runuser -u "$u" -- env XDG_RUNTIME_DIR="/run/user/$(id -u "$u")" \
+                systemctl --user try-restart APPLaunch.service >/dev/null 2>&1 || true
+        fi
+    fi
+    ;;
+esac
+
+exit 0

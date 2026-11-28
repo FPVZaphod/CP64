@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CP64
+Comment=C64 emulator
+Exec=/usr/share/APPLaunch/bin/cp64
+Terminal=false
+Sysplause=true
+Categories=Game;Emulator;
+Icon=share/images/cp64.png

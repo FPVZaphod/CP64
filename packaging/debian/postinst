@@ -1,0 +1,27 @@
+#!/bin/sh
+# postinst: display and input groups for the launcher user, reload the launcher menu.
+set -e
+
+LAUNCHER_USER="$(getent passwd 1000 | cut -d: -f1)"
+
+case "$1" in
+configure)
+    # access to the display (DRM or framebuffer), the keyboard and joysticks (evdev)
+    if [ -n "$LAUNCHER_USER" ]; then
+        for g in video render input; do
+            if getent group "$g" >/dev/null 2>&1; then usermod -aG "$g" "$LAUNCHER_USER" || true; fi
+        done
+    fi
+
+    # the launcher reads its app list only at startup (user service, only if it is running)
+    if [ -d /run/systemd/system ] && [ -n "$LAUNCHER_USER" ]; then
+        uid="$(id -u "$LAUNCHER_USER")"
+        if [ -d "/run/user/$uid" ]; then
+            runuser -u "$LAUNCHER_USER" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+                systemctl --user try-restart APPLaunch.service >/dev/null 2>&1 || true
+        fi
+    fi
+    ;;
+esac
+
+exit 0

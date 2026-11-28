@@ -1,0 +1,10 @@
+/build/
+/dist/
+/vendor/
+/.cp64host
+*.local.md
+.DS_Store
+*.d64
+*.prg
+*.crt
+*.tap
