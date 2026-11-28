@@ -6,6 +6,7 @@ APP_USER="${CP64_USER:-pi}"
 APP=/usr/share/APPLaunch/apps/cp64
 install -D -m 0755 build/cp64 "$APP/cp64"
 install -D -m 0755 build/vice_x64_libretro.so "$APP/vice_x64_libretro.so"
+install -D -m 0644 "demo/Maze demo.prg" "$APP/demo/Maze demo.prg"
 install -D -m 0755 launcher/run-cp64.sh /usr/share/APPLaunch/bin/cp64
 install -D -m 0644 launcher/cp64.png /usr/share/APPLaunch/share/images/cp64.png
 install -D -m 0644 launcher/cp64.desktop /usr/share/APPLaunch/applications/cp64.desktop

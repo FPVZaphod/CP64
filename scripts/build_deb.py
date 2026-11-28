@@ -7,7 +7,7 @@ The two binaries are compiled on the device and fetched into dist/arm64/ first: 
     CP64_REVISION=2 python3 scripts/build_deb.py
 
 Contents (all root:root; every path is allowed by the store's install-path policy):
-  /usr/share/APPLaunch/apps/cp64/          cp64 (frontend), vice_x64_libretro.so (emulator core)
+  /usr/share/APPLaunch/apps/cp64/          cp64 (frontend), vice_x64_libretro.so (emulator core), demo/
   /usr/share/APPLaunch/bin/cp64            launcher wrapper (the "Exec" of the desktop file)
   /usr/share/APPLaunch/applications/cp64.desktop + share/images/cp64.png
   /usr/share/doc/cp64/                     copyright (licenses and notices), changelog
@@ -127,6 +127,7 @@ def collect():
     return [
         (f"{APP}/cp64", (binaries / "cp64").read_bytes(), 0o755),
         (f"{APP}/vice_x64_libretro.so", (binaries / "vice_x64_libretro.so").read_bytes(), 0o644),
+        (f"{APP}/demo/Maze demo.prg", (ROOT / "demo" / "Maze demo.prg").read_bytes(), 0o644),
         (f"usr/share/APPLaunch/bin/{META['bin_name']}", (ROOT / "launcher" / "run-cp64.sh").read_bytes(), 0o755),
         (f"usr/share/APPLaunch/applications/{PKG}.desktop", (ROOT / "launcher" / "cp64.desktop").read_bytes(), 0o644),
         (f"usr/share/APPLaunch/share/images/{PKG}.png", icon, 0o644),

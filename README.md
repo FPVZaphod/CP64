@@ -21,7 +21,8 @@ depending on how much of the picture changes. The cycle exact core `x64sc` is to
 
 ## Adding games
 
-No games are included. Copy your own `.d64 .d71 .d81 .g64 .x64 .t64 .tap .prg .p00 .crt .vsf` files into
+No games are included, only a one-line BASIC maze ([demo/](demo), made by `scripts/make_demo.py`) which is put into
+the empty game folder at the very first start. Delete it whenever you like. Copy your own `.d64 .d71 .d81 .g64 .x64 .t64 .tap .prg .p00 .crt .vsf` files into
 `~/cp64/games` of the launcher user (the folder is created at the first start), for example:
 
     scp "My Game.d64" pi@<device>:cp64/games/

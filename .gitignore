@@ -8,3 +8,5 @@
 *.prg
 *.crt
 *.tap
+# our own demo program
+!/demo/*.prg
