@@ -67,6 +67,9 @@ On the device (needs `gcc`, `g++`, `make`):
 On a Mac or Linux desktop `make` builds an SDL2 window version (`build/cp64-sdl`) and a headless one for tests.
 From a Mac, `./deploy.sh package` compiles on the device and writes the store package to `dist/`.
 
+`make test` runs the tests that need no screen, `./deploy.sh test` those on the device. How the code is organised is
+described in [docs/CODE.md](docs/CODE.md).
+
 ## License and rights
 
 CP64 is free software under the **GNU General Public License, version 2 or later** (see `LICENSE`).

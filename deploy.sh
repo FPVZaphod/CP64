@@ -4,6 +4,7 @@
 #   ./deploy.sh install     build, then install the app and its launcher entry (development install)
 #   ./deploy.sh package     build, fetch the binaries and make the store .deb and the source archive in dist/
 #   ./deploy.sh game FILE   copy a game (d64, prg, crt, tap) to the device
+#   ./deploy.sh test        check the installed CP64 on the device (tests/on_device.py)
 #   ./deploy.sh logs | stop | uninstall
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -33,10 +34,11 @@ case "${1:-help}" in
   install) build; "${SSH[@]}" 'bash /root/cp64/scripts/install.sh' ;;
   package) package ;;
   game)    scp "$2" "$HOST:/home/pi/cp64/games/"; "${SSH[@]}" 'chown -R pi:pi /home/pi/cp64' ;;
+  test)    "${SSH[@]}" 'python3 -I -' < tests/on_device.py ;;
   logs)    "${SSH[@]}" 'tail -n 80 /run/user/$(id -u pi)/cp64.log' ;;
   stop)    "${SSH[@]}" 'pkill -x cp64 || true' ;;
   uninstall) "${SSH[@]}" 'pkill -x cp64; rm -rf /usr/share/APPLaunch/apps/cp64 /usr/share/APPLaunch/bin/cp64 \
              /usr/share/APPLaunch/share/images/cp64.png /usr/share/APPLaunch/applications/cp64.desktop'
            echo "removed (games stay in /home/pi/cp64, build directory in /root/cp64; restart the launcher)" ;;
-  *)       sed -n '2,7p' "$0" ;;
+  *)       sed -n '2,8p' "$0" ;;
 esac

@@ -4,6 +4,7 @@
 /.cp64host
 *.local.md
 .DS_Store
+__pycache__/
 *.d64
 *.prg
 *.crt

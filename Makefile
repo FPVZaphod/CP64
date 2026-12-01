@@ -41,7 +41,11 @@ build/cp64-headless: $(APP_SRC) src/plat_headless.c $(APP_DEPS) | build
 build/cp64-sdl: $(APP_SRC) src/plat_sdl.c $(APP_DEPS) | build
 	$(CC) $(CFLAGS) $$(sdl2-config --cflags) $(APP_SRC) src/plat_sdl.c -o $@ $$(sdl2-config --libs) $(LDLIBS)
 
+# without a window or a device; the parts that need the device are in tests/on_device.py
+test: core build/cp64-headless
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+
 clean:
 	rm -rf build
 
-.PHONY: all core clean
+.PHONY: all core test clean
